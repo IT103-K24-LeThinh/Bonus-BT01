@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách bác sĩ</title>
+</head>
+<body>
+    <h1>Danh sách bác sĩ</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên bác sĩ</th>
+                <th>Chuyên khoa</th>
+                <th>Năm kinh nghiệm</th>
+                <th>Số điện thoại</th>
+                <th>Địa chỉ</th>
+                <th>Ảnh đại diện</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="doctor : ${doctors}">
+                <td th:text="${doctor.id}"></td>
+                <td th:text="${doctor.doctorName}"></td>
+                <td th:text="${doctor.specialty}"></td>
+                <td th:text="${doctor.yearsOfExperience}"></td>
+                <td th:text="${doctor.phone}"></td>
+                <td th:text="${doctor.address}"></td>
+                <td><img th:src="@{'/resources/images/' + ${doctor.avatar}}"
+                         width="60"
+                         height="60" /></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
